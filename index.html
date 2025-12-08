@@ -1,1049 +1,614 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Grannie – AI Companion for Real Family Connection</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta
-    name="description"
-    content="Grannie is an AI companion that strengthens family bonds and reduces senior loneliness through warm, memory-based conversations and gentle well-being monitoring."
-  />
-  <style>
-    :root {
-      --bg: #f7f5ff;
-      --bg-alt: #ffffff;
-      --accent: #6b5cff;
-      --accent-soft: #e2ddff;
-      --accent-dark: #4635d4;
-      --text: #1f2430;
-      --muted: #586072;
-      --border: #e1e3f0;
-      --danger: #ff6b7a;
-      --radius-lg: 18px;
-      --radius-xl: 32px;
-      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
-      --shadow-subtle: 0 6px 18px rgba(15, 23, 42, 0.08);
-      --max-width: 1120px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, system-ui, -apple-system,
-        "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top left, #f9f0ff 0, #f7f5ff 40%, #f5fbff 100%);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(10px);
-      background: linear-gradient(
-        to bottom,
-        rgba(247, 245, 255, 0.9),
-        rgba(247, 245, 255, 0.75),
-        transparent
-      );
-      border-bottom: 1px solid rgba(225, 227, 240, 0.6);
-    }
-
-    .nav-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background: conic-gradient(from 200deg, #ffb7c5, #ffe2a0, #9ad6ff, #c9b6ff, #ffb7c5);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7), var(--shadow-subtle);
-      font-size: 20px;
-      font-weight: 700;
-      color: #4b1f2a;
-    }
-
-    .brand-text-title {
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      font-size: 18px;
-    }
-
-    .brand-text-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 14px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      padding: 6px 4px;
-      border-radius: 999px;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent-dark);
-    }
-
-    .nav-cta {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(107, 92, 255, 0.2);
-      background: rgba(107, 92, 255, 0.08);
-      color: var(--accent-dark);
-      font-weight: 600;
-      box-shadow: 0 8px 18px rgba(107, 92, 255, 0.15);
-    }
-
-    main {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 20px 18px 60px;
-    }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      gap: 32px;
-      align-items: center;
-      padding: 26px 20px 30px;
-      margin-top: 8px;
-      border-radius: var(--radius-xl);
-      background: linear-gradient(135deg, #ffffff 0%, #f9f4ff 60%, #f3f8ff 100%);
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(225, 227, 240, 0.8);
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      background: rgba(248, 245, 255, 0.9);
-      color: var(--accent-dark);
-      border: 1px solid var(--accent-soft);
-    }
-
-    .hero-tag-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--danger);
-      box-shadow: 0 0 0 4px rgba(255, 107, 122, 0.3);
-    }
-
-    .hero-title {
-      font-size: clamp(30px, 3.1vw, 38px);
-      line-height: 1.1;
-      margin: 16px 0 12px;
-      letter-spacing: 0.01em;
-    }
-
-    .hero-title span {
-      color: var(--accent-dark);
-    }
-
-    .hero-subtitle {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 34rem;
-    }
-
-    .hero-highlight {
-      margin-top: 10px;
-      font-size: 14px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .hero-highlight strong {
-      color: var(--accent-dark);
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .pill {
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      background: rgba(243, 244, 255, 0.9);
-      border: 1px solid rgba(225, 227, 240, 0.9);
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-      align-items: center;
-    }
-
-    .btn-primary,
-    .btn-ghost {
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #6b5cff, #a88bff);
-      color: #ffffff;
-      box-shadow: 0 12px 30px rgba(80, 68, 205, 0.4);
-    }
-
-    .btn-primary span.icon {
-      font-size: 16px;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.8);
-      color: var(--accent-dark);
-      border: 1px solid rgba(107, 92, 255, 0.18);
-    }
-
-    .hero-note {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .hero-right {
-      position: relative;
-    }
-
-    .hero-card {
-      background: #ffffff;
-      border-radius: 26px;
-      padding: 16px 16px 14px;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(225, 227, 240, 0.9);
-    }
-
-    .hero-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .hero-card-avatar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 20%, #ffe7a3, #ffb7c5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: #4b1f2a;
-    }
-
-    .avatar-text-name {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .avatar-text-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .hero-card-pill {
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(226, 221, 255, 0.6);
-      font-size: 11px;
-      color: var(--accent-dark);
-    }
-
-    .chat-bubbles {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-
-    .bubble {
-      padding: 8px 10px;
-      border-radius: 18px;
-      max-width: 260px;
-    }
-
-    .bubble-left {
-      align-self: flex-start;
-      background: #f5f2ff;
-      border-bottom-left-radius: 4px;
-    }
-
-    .bubble-right {
-      align-self: flex-end;
-      background: #f2f8ff;
-      border-bottom-right-radius: 4px;
-    }
-
-    .bubble-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .hero-card-footer {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(225, 227, 240, 0.9);
-    }
-
-    .status-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      background: rgba(242, 248, 255, 0.9);
-      color: var(--accent-dark);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #29c770;
-      box-shadow: 0 0 0 3px rgba(41, 199, 112, 0.3);
-    }
-
-    .summary-line {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Sections */
-    section {
-      margin-top: 52px;
-    }
-
-    .section-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--accent-dark);
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      font-size: 24px;
-      margin: 0 0 10px;
-    }
-
-    .section-intro {
-      font-size: 14px;
-      color: var(--muted);
-      max-width: 38rem;
-    }
-
-    .grid {
-      display: grid;
-      gap: 18px;
-      margin-top: 20px;
-    }
-
-    .grid-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .grid-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .card {
-      background: var(--bg-alt);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      padding: 16px 16px 14px;
-      box-shadow: var(--shadow-subtle);
-    }
-
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
-    }
-
-    .card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .stat-pill {
-      font-size: 12px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 6px;
-      color: var(--muted);
-    }
-
-    .stat-pill strong {
-      color: var(--accent-dark);
-    }
-
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 10px;
-    }
-
-    .compare-table th,
-    .compare-table td {
-      border-bottom: 1px solid rgba(225, 227, 240, 0.9);
-      padding: 8px 4px;
-      text-align: left;
-    }
-
-    .compare-table th {
-      font-weight: 600;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .compare-table td:first-child {
-      font-weight: 600;
-    }
-
-    .badge-good {
-      font-size: 11px;
-      padding: 3px 7px;
-      border-radius: 999px;
-      background: rgba(41, 199, 112, 0.08);
-      color: #15844c;
-      border: 1px solid rgba(41, 199, 112, 0.3);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .badge-warm {
-      font-size: 11px;
-      padding: 3px 7px;
-      border-radius: 999px;
-      background: rgba(255, 184, 122, 0.12);
-      color: #b3681e;
-      border: 1px solid rgba(255, 184, 122, 0.4);
-    }
-
-    /* How it works */
-    .steps {
-      counter-reset: step;
-    }
-
-    .step {
-      position: relative;
-      padding-left: 32px;
-    }
-
-    .step::before {
-      counter-increment: step;
-      content: counter(step);
-      position: absolute;
-      left: 0;
-      top: 2px;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 600;
-    }
-
-    /* Contact section */
-    .contact {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: 18px;
-      margin-top: 20px;
-      align-items: center;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-      align-items: center;
-    }
-
-    .contact-note {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    footer {
-      border-top: 1px solid rgba(225, 227, 240, 0.9);
-      padding: 18px;
-      font-size: 12px;
-      color: var(--muted);
-      background: rgba(247, 245, 255, 0.7);
-    }
-
-    .footer-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-links a {
-      text-decoration: underline;
-      text-decoration-style: dotted;
-    }
-
-    /* Responsive */
-    @media (max-width: 880px) {
-      .hero {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .hero-right {
-        order: -1;
-      }
-      .contact {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .grid-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .nav-inner {
-        padding-inline: 12px;
-      }
-      main {
-        padding-inline: 12px;
-      }
-      .hero {
-        padding: 20px 16px;
-      }
-      .grid-3,
-      .grid-2 {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .nav-links {
-        display: none;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grannie - Your AI Family Companion</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
-  <!-- NAV -->
-  <header>
-    <div class="nav-inner">
-      <a href="#top" class="brand">
-        <div class="brand-logo">G</div>
-        <div>
-          <div class="brand-text-title">Grannie</div>
-          <div class="brand-text-sub">AI Companion for Family Connection</div>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="Logo.png" alt="Grannie" class="logo-icon">
+                    <span class="logo-text">Grannie AI</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#about">About</a>
+                    <a href="#signup" class="btn-primary">Get Started</a>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
-      </a>
-      <nav class="nav-links">
-        <a href="#problem">Problem</a>
-        <a href="#solution">How it helps</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#for-whom">Who it's for</a>
-        <a href="#contact" class="nav-cta">Contact / updates</a>
-      </nav>
-    </div>
-  </header>
+    </nav>
 
-  <main id="top">
-    <!-- HERO -->
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="hero-left">
-        <div class="hero-tag">
-          <div class="hero-tag-dot"></div>
-          Designed for seniors & their families
-        </div>
-        <h1 class="hero-title">
-          No one should grow old feeling <span>invisible</span>.
-        </h1>
-        <p class="hero-subtitle">
-          Grannie is an AI companion that sounds and feels like family — turning daily chats
-          into real connection and gentle insights about your loved one’s well-being.
-        </p>
-        <div class="hero-highlight">
-          <strong>Not a fake new friend.</strong> A warm bridge between seniors and the people
-          who love them.
-        </div>
-        <div class="hero-badges">
-          <span class="pill">Family-simulated voices & faces</span>
-          <span class="pill">Daily wellness check-ins</span>
-          <span class="pill">Privacy-first design</span>
-        </div>
-        <div class="hero-actions">
-          <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
-            <span class="icon">★</span>
-            Stay connected with us
-          </button>
-          <button class="btn-ghost" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">
-            See how it works (soon)
-          </button>
-        </div>
-        <div class="hero-note">
-          Canada-first pilot in development · Families, care orgs & advisors welcome to reach out
-        </div>
-      </div>
-      <div class="hero-right">
-        <!-- Mocked conversation card to illustrate product -->
-        <div class="hero-card" aria-hidden="true">
-          <div class="hero-card-header">
-            <div class="hero-card-avatar">
-              <div class="avatar">👵</div>
-              <div>
-                <div class="avatar-text-name">Grandma Mei</div>
-                <div class="avatar-text-sub">Chatting as “Jenny”</div>
-              </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Helping seniors feel loved, not alone — AI companionship that reconnects families and supports <span style="color: #A6AC4D;">emotional wellbeing</span>.
+                    </h1>
+                    <div class="hero-cta">
+                        <a href="#signup" class="btn-primary btn-large">Join early access list</a>
+                        <button class="btn-secondary btn-large">Watch Demo</button>
+                    </div>
+                </div>
             </div>
-            <div class="hero-card-pill">Family voice · English & Cantonese</div>
-          </div>
-          <div class="chat-bubbles">
-            <div class="bubble bubble-left">
-              Good morning, Grandma ☀️<br />
-              Did you sleep okay? Any pain today?
+        </div>
+        <div class="hero-image-full">
+            <img src="Jennyjenny.png" alt="Grannie Demo" class="hero-demo-image">
+        </div>
+    </section>
+
+    <!-- The Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <div class="problem-content">
+                <h2 class="problem-label">THE PROBLEM</h2>
+                <h3 class="problem-title">Loneliness is a silent health crisis.</h3>
+                <p class="problem-description">
+                    Social isolation in later life isn't just "sad" — it's linked to depression, faster cognitive decline and a higher risk of early mortality. Many seniors have a safe home and care, but what they really miss is feeling emotionally close to their family.
+                </p>
             </div>
-            <div class="bubble bubble-right">
-              I slept alright… just a little lonely at night.<br />
-              My knees feel a bit stiff today.
+        </div>
+    </section>
+
+    <!-- The Solution Section -->
+    <section class="solution-section">
+        <div class="container">
+            <div class="solution-content">
+                <h2 class="solution-label">THE SOLUTION</h2>
+                
+                <!-- How It Works Section (moved here) -->
+                <div id="how-it-works" class="solution-how-it-works">
+                    <h4 class="how-it-works-title">HOW IT WORKS</h4>
+                    <h5 class="how-it-works-subtitle">Your parents don't have to "learn an app"</h5>
+                    <div class="how-it-works-steps">
+                        <div class="how-it-works-step">
+                            <div class="how-it-works-image-wrapper">
+                                <img src="Jennycompan.png" alt="Senior talking to Grannie AI" class="how-it-works-image">
+                            </div>
+                            <div class="how-it-works-step-number">1</div>
+                            <h6 class="how-it-works-step-title">Senior talking to Grannie AI</h6>
+                        </div>
+                        <div class="how-it-works-step">
+                            <div class="how-it-works-image-wrapper">
+                                <img src="main.png" alt="Child receiving wellness" class="how-it-works-image">
+                            </div>
+                            <div class="how-it-works-step-number">2</div>
+                            <h6 class="how-it-works-step-title">Child receiving wellness + mood summary + alerts</h6>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="solution-title">Grannie Ai uses senior's child's voice, face, style — and the chat loops back to them.</h3>
+                <p class="solution-intro">
+                    Grannie uses the child's face style, voice tone, and persona to feel natural — but she's just the communication bridge. Everything the senior shares becomes wellness summaries and emotional updates sent directly to the child.<br><br>
+                </p>
+                <div class="conversation-suggestions">
+                    <div class="conversation-suggestions-image-wrapper">
+                        <img src="Group.png" alt="Conversation suggestions" class="conversation-suggestions-image">
+                    </div>
+                    <div class="conversation-suggestions-content">
+                        <h5 class="conversation-suggestions-heading">No more "Hi, how are you?"</h5>
+                        <p class="conversation-suggestions-text">
+                            Grannie suggests topics based on the senior's mood and interests, helping children spark warmer, easier, more meaningful chats.
+                        </p>
+                    </div>
+                </div>
+                <h4 class="solution-tagline">It doesn't replace family. It <span class="solution-tagline-highlight">strengthens the connection</span>.</h4>
+                
+                <!-- Health Sharing Section -->
+                <div class="solution-health-sharing">
+                    <div class="health-sharing-image-wrapper-inline">
+                        <img src="feature.png" alt="Health sharing" class="health-sharing-image-inline">
+                    </div>
+                    <div class="health-sharing-text-inline">
+                        <h4 class="health-sharing-title-inline">Stay updated on your parents' health — without the daily forms.</h4>
+                        <p class="health-sharing-description-inline">
+                            Seniors just talk naturally. Grannie listens for mood shifts, energy changes, routines, and subtle concerning phrases — then turns them into simple, easy-to-read updates for family.
+                        </p>
+                        <ul class="health-sharing-list-inline">
+                            <li>Daily wellness check-ins through conversation</li>
+                            <li>Gently highlights changes in mobility, sleep, habits, and mood</li>
+                            <li>Not medical advice — a supportive wellness tool for families</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Process Section -->
+                <div class="solution-process">
+                    <h4 class="process-title">Just one second — your snap becomes a warm conversation your parent can enjoy</h4>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="process-image-wrapper">
+                                <img src="Jennywatch.png" alt="Send a quick snap" class="process-image">
+                            </div>
+                            <div class="process-number">1</div>
+                            <h5 class="process-step-title">You send a quick snap</h5>
+                        </div>
+                        <div class="process-step">
+                            <div class="process-image-wrapper">
+                                <img src="Jenny.png" alt="Grannie conversation" class="process-image">
+                            </div>
+                            <div class="process-number">2</div>
+                            <h5 class="process-step-title">Grannie turns it into a warm conversation.</h5>
+                        </div>
+                        <div class="process-step">
+                            <div class="process-image-wrapper">
+                                <img src="Grannyy.png" alt="Mom feels loved" class="process-image">
+                            </div>
+                            <div class="process-number">3</div>
+                            <h5 class="process-step-title">Your mom feels loved, not alone— even when you're busy.</h5>
+                        </div>
+                    </div>
+                    <div class="process-description">
+                        <p class="process-description-text">
+                            <strong style="color: #A6AC4D; font-weight: 700;">Families can share photos and life updates in a private feed. Grannie turns them into heartfelt, human-like conversations with the senior.</strong>
+                        </p>
+                        <ul class="process-description-list">
+                            <li>Simple uploads from busy kids</li>
+                            <li>Memory prompts & reminiscing support</li>
+                            <li>Weekly recap for families with suggested prompts</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="solution-features">
+                    <div class="solution-feature">
+                        <h4 class="solution-feature-title">Feels like family, not a robot</h4>
+                        <p class="solution-feature-description">
+                            Using opt-in voice and likeness modelling, Grannie can speak in warm, familiar tones inspired by real family members — grandmother, daughter, grandson and more.
+                        </p>
+                    </div>
+
+                    <div class="solution-feature">
+                        <h4 class="solution-feature-title">Designed with privacy & consent in mind</h4>
+                        <p class="solution-feature-description">
+                            Families choose exactly what's modeled and shared, with alerts sent only to the right caregivers. Voice and likeness use is strictly opt-in, all data streams are encrypted with role-based access, and sharing can be paused or revoked anytime.
+                        </p>
+                    </div>
+
+                </div>
             </div>
-          </div>
-          <div class="bubble-meta">
-            <span>Grannie (Jenny’s voice)</span>
-            <span>9:23am · 4 min chat</span>
-          </div>
-          <div class="hero-card-footer">
-            <div class="status-tag">
-              <span class="status-dot"></span>
-              Today’s mood: “A bit lonely, but hopeful”
+        </div>
+    </section>
+
+    <!-- Why Grannie Section -->
+    <section class="why-section">
+        <div class="container">
+            <div class="why-content">
+                <h2 class="why-label">WHY GRANNIE</h2>
+                <h3 class="why-title">Built to make seniors feel loved, not monitored.</h3>
+                <p class="why-intro">
+                    Most tools focus on safety, logistics or generic chat. Grannie is intentionally designed as an emotional bridge — combining companionship, gentle wellness monitoring and respect for seniors' dignity.
+                </p>
+                
+                <div class="comparison-section">
+                    <h4 class="comparison-title">How we compare</h4>
+                    <div class="comparison-table">
+                        <div class="comparison-header">
+                            <div class="comparison-cell">Solution</div>
+                            <div class="comparison-cell">Main focus</div>
+                            <div class="comparison-cell">Feels like family?</div>
+                            <div class="comparison-cell">Emotional analytics</div>
+                        </div>
+                        <div class="comparison-row">
+                            <div class="comparison-cell comparison-solution">
+                                <div class="solution-name">ElliQ / smart assistants</div>
+                            </div>
+                            <div class="comparison-cell">Reminders, safety, prompts</div>
+                            <div class="comparison-cell">No – generic assistant</div>
+                            <div class="comparison-cell">Limited</div>
+                        </div>
+                        <div class="comparison-row">
+                            <div class="comparison-cell comparison-solution">
+                                <div class="solution-name">Wellness wearables</div>
+                            </div>
+                            <div class="comparison-cell">Vitals & fall detection</div>
+                            <div class="comparison-cell">No – device-focused</div>
+                            <div class="comparison-cell">Mostly physical</div>
+                        </div>
+                        <div class="comparison-row">
+                            <div class="comparison-cell comparison-solution">
+                                <div class="solution-name">Chatbots & "AI friends"</div>
+                            </div>
+                            <div class="comparison-cell">Generic conversation</div>
+                            <div class="comparison-cell">Sometimes – but not your family</div>
+                            <div class="comparison-cell">Minimal</div>
+                        </div>
+                        <div class="comparison-row comparison-row-highlight">
+                            <div class="comparison-cell comparison-solution">
+                                <div class="solution-name">Grannie</div>
+                            </div>
+                            <div class="comparison-cell">Family-style companionship + wellness support</div>
+                            <div class="comparison-cell">Yes · Family personas</div>
+                            <div class="comparison-cell">Mood & behaviour insights</div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="summary-line">
-              Alert for family: <strong>Mobility slightly reduced · encourage a check-in call</strong>
+        </div>
+    </section>
+
+    <!-- Who It's For Section -->
+    <section class="who-section">
+        <div class="container">
+            <div class="who-content">
+                <h2 class="who-label">WHO IT'S FOR</h2>
+                <h3 class="who-title">Designed for real lives, not perfect schedules.</h3>
+                
+                <div class="who-grid">
+                    <div class="who-card">
+                        <h4 class="who-card-title">👵 For seniors</h4>
+                        <p class="who-card-description">
+                            A familiar, friendly presence that checks in daily, remembers their stories and keeps them connected to the people they love — even on quiet days.
+                        </p>
+                    </div>
+                    <div class="who-card">
+                        <h4 class="who-card-title">👨‍👩‍👧‍👦 For families</h4>
+                        <p class="who-card-description">
+                            Peace of mind without constant guilt. Know how Mom or Grandpa is feeling, get timely alerts, and receive prompts that turn "How are you?" into meaningful conversations.
+                        </p>
+                    </div>
+                    <div class="who-card">
+                        <h4 class="who-card-title">🏥 For care organisations</h4>
+                        <p class="who-card-description">
+                            A potential companion layer that supports emotional well-being, complements existing safety tools and aligns with privacy and consent standards.
+                        </p>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
     </section>
 
-    <!-- Problem -->
-    <section id="problem">
-      <div class="section-label">The problem</div>
-      <h2 class="section-title">Loneliness is a silent health crisis.</h2>
-      <p class="section-intro">
-        Social isolation in later life isn’t just “sad” — it’s linked to depression, faster cognitive
-        decline and a higher risk of early mortality. Many seniors have a safe home and care, but
-        what they really miss is feeling emotionally close to their family.
-      </p>
-      <div class="grid grid-3">
-        <div class="card">
-          <h3>Not lack of love — lack of time</h3>
-          <p>
-            Adult children and grandkids often juggle work, school and distance. They care deeply,
-            but can’t always call or visit as much as they wish.
-          </p>
-          <div class="stat-pill">
-            ⏰ <strong>40%</strong> of seniors see family less than once a week.
-          </div>
+    <!-- Current Stage Section -->
+    <section class="stage-section">
+        <div class="container">
+            <div class="stage-content">
+                <h2 class="stage-label">CURRENT STAGE</h2>
+                <h3 class="stage-title">In UX & MVP development — seeking funding and partnerships.</h3>
+                <p class="stage-description">
+                    Grannie has completed the core UX design for the MVP and is currently in the patent-drafting and implementation phase. Our backend team is building the first functional version of the MVP, while we continue refining interaction logic, emotional-response models, and privacy architecture in preparation for our first small-scale pilot in Canada.
+                </p>
+                
+                <div class="partners-grid">
+                    <div class="partner-card">
+                        <h4 class="partner-title">Families & seniors</h4>
+                        <p class="partner-description">
+                            Interested in trying an early version or sharing your experiences with senior loneliness and remote caregiving? Join our waiting list and we'll reach out.
+                        </p>
+                    </div>
+                    <div class="partner-card">
+                        <h4 class="partner-title">Care & community partners</h4>
+                        <p class="partner-description">
+                            Elder-care centres, senior-living communities, and nonprofits focused on aging & mental health — we'd love to explore pilot collaborations.
+                        </p>
+                    </div>
+                    <div class="partner-card">
+                        <h4 class="partner-title">Investors & advisors</h4>
+                        <p class="partner-description">
+                            We are exploring early-stage support to accelerate MVP development, privacy-first infrastructure and pilot deployments across Canada.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="card">
-          <h3>Generic apps feel cold</h3>
-          <p>
-            Wellness apps, chatbots and check-in systems often feel robotic, confusing, or like
-            surveillance — not like a warm human conversation.
-          </p>
-          <div class="stat-pill">
-            💬 Most AI companions use <strong>generic personas</strong>.
-          </div>
-        </div>
-        <div class="card">
-          <h3>Caregivers are in the dark</h3>
-          <p>
-            Families want to know if a loved one seems down, forgetful, or more unsteady, without
-            forcing them to fill endless forms or surveys.
-          </p>
-          <div class="stat-pill">
-            ❤️ <strong>Caregivers lack tools</strong> for early emotional warning signs.
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- Solution / Features -->
-    <section id="solution">
-      <div class="section-label">The solution</div>
-      <h2 class="section-title">Grannie turns everyday chats into connection & insight.</h2>
-      <p class="section-intro">
-        Grannie blends emotional intelligence, family-style storytelling and gentle well-being
-        monitoring. Instead of a “new AI friend,” seniors interact with a familiar presence that
-        sounds and behaves like the people they already love.
-      </p>
+    <!-- Stay in the Loop Section -->
+    <section id="signup" class="signup-section">
+        <div class="container">
+            <div class="signup-content">
+                <h2 class="signup-label">STAY IN THE LOOP</h2>
+                <h3 class="signup-title">Be the first to know when Grannie is ready.</h3>
+                <p class="signup-description">
+                    Leave your email and we'll share early updates, pilot opportunities and behind-the-scenes progress as we build Grannie. No spam, just meaningful progress on a problem that touches almost every family.
+                </p>
+                
+                <div class="signup-form-wrapper">
+                    <form class="signup-form" id="signupForm">
+                        <input type="email" class="signup-input" id="emailInput" name="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn-primary btn-large">Join early access</button>
+                    </form>
+                    <p class="signup-contact">
+                        You can also reach us directly at: <a href="mailto:grannieaiapp@gmail.com">grannieaiapp@gmail.com</a>.
+                    </p>
+                </div>
 
-      <div class="grid grid-2" style="margin-top: 22px;">
-        <div class="card">
-          <h3>Feels like family, not a robot</h3>
-          <p>
-            Using opt-in voice and likeness modelling, Grannie can speak in warm, familiar tones
-            inspired by real family members — grandmother, daughter, grandson and more.
-          </p>
-          <ul style="font-size:13px; color:var(--muted); padding-left:18px; margin:8px 0 0;">
-            <li>Family-circle profiles (Grandkids, children, caregivers)</li>
-            <li>Flexible languages and cultural context</li>
-            <li>Clear indication of who the AI is “speaking as”</li>
-          </ul>
+                <div class="signup-benefits">
+                    <h4 class="benefits-title">What you'll receive</h4>
+                    <ul class="benefits-list">
+                        <li>Short updates on product milestones</li>
+                        <li>Invitations for user interviews & pilot tests</li>
+                        <li>Opportunities to help shape features</li>
+                        <li>Priority access once the app goes live</li>
+                    </ul>
+                    <p class="signup-privacy">💌 We respect your inbox & privacy.</p>
+                </div>
+            </div>
         </div>
-
-        <div class="card">
-          <h3>Health sharing without the forms</h3>
-          <p>
-            Seniors just talk. Behind the scenes, Grannie gently picks up on mood shifts, energy
-            patterns, routines and concerning phrases — then turns them into simple summaries
-            for family.
-          </p>
-          <ul style="font-size:13px; color:var(--muted); padding-left:18px; margin:8px 0 0;">
-            <li>Daily wellness check-ins through natural conversation</li>
-            <li>Highlights mobility changes, sleep issues & red flags</li>
-            <li>Not diagnostic medical advice — a wellness support tool</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Private family story feed</h3>
-          <p>
-            Families can share photos and life updates in a private feed. Grannie turns them into
-            heartfelt, human-like conversations with the senior — “Jennie passed her exam today!”.
-          </p>
-          <ul style="font-size:13px; color:var(--muted); padding-left:18px; margin:8px 0 0;">
-            <li>Simple uploads from busy kids</li>
-            <li>Memory prompts & reminiscing support</li>
-            <li>Weekly recap for families with suggested prompts</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Designed with privacy & consent in mind</h3>
-          <p>
-            Grannie is built on a privacy-first architecture. Families control what is modelled, what is
-            shared, and alerts are routed only to the right caregivers.
-          </p>
-          <ul style="font-size:13px; color:var(--muted); padding-left:18px; margin:8px 0 0;">
-            <li>Strict opt-in for voice & likeness use</li>
-            <li>Encrypted data streams & role-based access</li>
-            <li>Easy ways to pause, revoke, or adjust sharing</li>
-          </ul>
-        </div>
-      </div>
     </section>
 
-    <!-- Why Grannie is different -->
-    <section>
-      <div class="section-label">Why Grannie</div>
-      <h2 class="section-title">Built to make seniors feel loved, not monitored.</h2>
-      <p class="section-intro">
-        Most tools focus on safety, logistics or generic chat. Grannie is intentionally designed as
-        an emotional bridge — combining companionship, gentle wellness monitoring and
-        respect for seniors’ dignity.
-      </p>
-
-      <div class="card" style="margin-top: 18px;">
-        <h3 style="margin-bottom:8px;">How we compare</h3>
-        <table class="compare-table" aria-label="Comparison of Grannie with existing solutions">
-          <thead>
-            <tr>
-              <th>Solution</th>
-              <th>Main focus</th>
-              <th>Feels like family?</th>
-              <th>Emotional analytics</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>ElliQ / smart assistants</td>
-              <td>Reminders, safety, prompts</td>
-              <td>No – generic assistant</td>
-              <td>Limited</td>
-            </tr>
-            <tr>
-              <td>Wellness wearables</td>
-              <td>Vitals & fall detection</td>
-              <td>No – device-focused</td>
-              <td>Mostly physical</td>
-            </tr>
-            <tr>
-              <td>Chatbots & “AI friends”</td>
-              <td>Generic conversation</td>
-              <td>Sometimes – but not your family</td>
-              <td>Minimal</td>
-            </tr>
-            <tr>
-              <td>Grannie</td>
-              <td>
-                <strong>Family-style companionship</strong>
-                + wellness support
-              </td>
-              <td>
-                <span class="badge-good">Yes · Family personas</span>
-              </td>
-              <td>
-                <span class="badge-warm">Mood & behaviour insights</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <!-- About Section -->
+    <section id="about" class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <h1 class="about-hero-title">About Grannie AI</h1>
+                <p class="about-hero-subtitle">Building AI companionship that strengthens family bonds and supports senior wellbeing</p>
+            </div>
+        </div>
     </section>
 
-    <!-- How it works -->
-    <section id="how-it-works">
-      <div class="section-label">How it works</div>
-      <h2 class="section-title">Simple for families, gentle for seniors.</h2>
-      <p class="section-intro">
-        Grannie is being designed so that seniors don’t have to “learn an app” — they just pick
-        who they want to talk to and start chatting. Families manage everything from a clean,
-        modern dashboard.
-      </p>
-
-      <div class="grid grid-3 steps" style="margin-top:22px;">
-        <div class="card step">
-          <h3>Set up your family circle</h3>
-          <p>
-            Family members create profiles (Grandma, kids, grandkids, caregivers) and choose
-            which voices or personas the AI can model. Consent and privacy settings are
-            configured up front.
-          </p>
+    <!-- Mission Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="about-section-title">Our Mission</h2>
+                <p class="about-section-text">
+                    Grannie AI exists to close the emotional distance between seniors and their families. We believe technology should feel human — warm, familiar, and comforting. Our mission is simple: help seniors feel loved and supported, even when family members are busy or far away.
+                </p>
+                <p class="about-section-text">
+                    We're not building another AI assistant. We're creating a companion that feels like family, remembers stories, and gently keeps an eye on wellbeing.
+                </p>
+            </div>
         </div>
-        <div class="card step">
-          <h3>Daily conversations, naturally</h3>
-          <p>
-            Grandma taps on “Talk to Jenny” or simply answers incoming calls from Grannie.
-            They chat about the day, memories, hobbies and gentle prompts — no forms, no
-            rating sliders.
-          </p>
-        </div>
-        <div class="card step">
-          <h3>Smart summaries for family</h3>
-          <p>
-            Families get short, human-readable updates: “Mood has been low for 3 days,”
-            “Walking slower than usual,” or “Talked a lot about Macau trip — maybe call to
-            reminisce tonight.”
-          </p>
-        </div>
-      </div>
     </section>
 
-    <!-- Who it's for -->
-    <section id="for-whom">
-      <div class="section-label">Who it's for</div>
-      <h2 class="section-title">Designed for real lives, not perfect schedules.</h2>
-      <div class="grid grid-3" style="margin-top:16px;">
-        <div class="card">
-          <h3>For seniors</h3>
-          <p>
-            A familiar, friendly presence that checks in daily, remembers their stories and keeps
-            them connected to the people they love — even on quiet days.
-          </p>
+    <!-- Product Brief Section -->
+    <section class="about-section about-section-alt">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="about-section-title">Product Brief</h2>
+                <p class="about-section-text">
+                    Grannie AI is an AI companion designed specifically for seniors. It uses voice and likeness modeling to speak in familiar tones inspired by real family members — grandmother, daughter, grandson, and more.
+                </p>
+                <p class="about-section-text">
+                    The platform works in two ways:
+                </p>
+                <ul class="about-list">
+                    <li><strong>For seniors:</strong> A familiar presence that checks in daily, remembers their stories, and keeps them connected to loved ones through natural conversations.</li>
+                    <li><strong>For families:</strong> Wellness summaries and emotional updates sent directly to children, along with conversation suggestions based on the senior's mood and interests.</li>
+                </ul>
+                <p class="about-section-text">
+                    Everything the senior shares becomes simple, human-readable updates for family — no forms, no rating sliders, just natural conversation that turns into meaningful insights.
+                </p>
+            </div>
         </div>
-        <div class="card">
-          <h3>For families</h3>
-          <p>
-            Peace of mind without constant guilt. Know how Mom or Grandpa is feeling, get
-            timely alerts, and receive prompts that turn “How are you?” into meaningful
-            conversations.
-          </p>
-        </div>
-        <div class="card">
-          <h3>For care organisations</h3>
-          <p>
-            A potential companion layer that supports emotional well-being, complements
-            existing safety tools and aligns with privacy and consent standards.
-          </p>
-        </div>
-      </div>
     </section>
 
-    <!-- Stage / Call for partners -->
-    <section>
-      <div class="section-label">Current stage</div>
-      <h2 class="section-title">In UX & MVP design — looking for early partners.</h2>
-      <p class="section-intro">
-        Grannie is currently in the patent drafting and UX design phase. We are mapping core
-        interaction flows, emotional logic, and data-privacy architecture while preparing for our
-        first MVP and small-scale pilot in Canada.
-      </p>
-
-      <div class="grid grid-3" style="margin-top:18px;">
-        <div class="card">
-          <h3>Families & seniors</h3>
-          <p>
-            Interested in trying an early version or sharing your experiences with senior
-            loneliness and remote caregiving? Email us — we’d love to hear your story.
-          </p>
+    <!-- Background Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="about-section-title">Background</h2>
+                <p class="about-section-text">
+                    Loneliness among seniors is a silent health crisis. Research shows that social isolation in later life is linked to depression, faster cognitive decline, and a higher risk of early mortality. Many seniors have safe homes and care, but what they really miss is feeling emotionally close to their family.
+                </p>
+                <p class="about-section-text">
+                    Existing solutions focus on safety, logistics, or generic chat — but none address the core emotional need: feeling connected to the people you love. Grannie AI was born from the recognition that seniors don't need another device to learn or another generic assistant. They need something that feels like family.
+                </p>
+                <p class="about-section-text">
+                    We're currently in the UX & MVP development phase, building the first functional version while preparing for our first small-scale pilot in Canada.
+                </p>
+            </div>
         </div>
-        <div class="card">
-          <h3>Care & community partners</h3>
-          <p>
-            Elder-care centres, senior-living communities, and nonprofits focused on aging &
-            mental health — we’d love to explore pilot collaborations.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Investors & advisors</h3>
-          <p>
-            We are exploring early-stage support to accelerate MVP development, privacy-first
-            infrastructure and pilot deployments across Canada.
-          </p>
-        </div>
-      </div>
     </section>
 
-    <!-- Contact / Stay connected -->
-    <section id="contact">
-      <div class="section-label">Stay in the loop</div>
-      <h2 class="section-title">Stay connected with the Grannie team.</h2>
+    <!-- Team Section -->
+    <section class="about-section about-section-alt">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="about-section-title">Our Team</h2>
+                
+                <div class="team-member">
+                    <h3 class="team-member-name">Renee — Product & Experience</h3>
+                    <p class="about-section-text">
+                        Founder of Grannie. Leads product, UX, and AI behavior. Her cross-disciplinary background in Psychology (Queen's), Fine Arts (OCAD), and Information/UX Design (UofT) shapes Grannie's emotional design and senior-centered experience.
+                    </p>
+                </div>
 
-      <div class="contact">
-        <div>
-          <p class="section-intro">
-            We’re still building — but if Grannie resonates with you, we’d love to stay in touch.
-            Whether you’re family, a senior, a care organisation or an investor, reach out and we’ll
-            keep you updated on pilots, progress and collaboration opportunities.
-          </p>
-          <div class="contact-actions">
-            <a
-              href="mailto:grannieaiapp@gmail.com?subject=Grannie%20-%20Stay%20Connected"
-              class="btn-primary"
-            >
-              Email us at grannieaiapp@gmail.com
-            </a>
-          </div>
-          <div class="contact-note">
-            Prefer to write your own subject line? You can email us anytime at:
-            <strong>grannieaiapp@gmail.com</strong>
-          </div>
+                <div class="team-member">
+                    <h3 class="team-member-name">Jason F — Strategy & Community</h3>
+                    <p class="about-section-text">
+                        Digital Futures graduate with experience in social apps, design strategy, and marketing. Previously ran an artist-market organization, giving him strong skills in partnerships, pilots, and community engagement.
+                    </p>
+                </div>
+
+                <div class="team-member">
+                    <h3 class="team-member-name">Jason C & Ritvik — Engineering</h3>
+                    <p class="about-section-text">
+                        Computer Science (UofT). Jason C brings client-facing, B2B UI/UX, and full-stack expertise. Ritvik supports rapid prototyping, backend systems, and networking.
+                    </p>
+                </div>
+
+                <div class="team-member">
+                    <h3 class="team-member-name">Together</h3>
+                    <p class="about-section-text">
+                        We blend emotional design, senior-focused UX, and solid engineering — driven by personal experiences with aging parents and a commitment to building technology that genuinely supports families.
+                    </p>
+                </div>
+            </div>
         </div>
-        <div class="card">
-          <h3 style="margin-bottom:4px;">What to contact us about</h3>
-          <ul style="font-size:13px; color:var(--muted); padding-left:18px; margin:6px 0;">
-            <li>Sharing experiences about senior loneliness or caregiving</li>
-            <li>Interest in joining future pilots or user interviews</li>
-            <li>Partnerships with care homes or community organisations</li>
-            <li>Investor or advisor conversations</li>
-          </ul>
-          <div class="stat-pill" style="margin-top:8px;">
-            💌 We read every email carefully.
-          </div>
-        </div>
-      </div>
     </section>
-  </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div>© <span id="year"></span> Grannie · Built with care in Canada.</div>
-      <div class="footer-links">
-        <a href="#problem">About</a>
-        <a href="#contact">Contact</a>
-        <a href="#how-it-works">Product vision</a>
-      </div>
-    </div>
-  </footer>
+    <!-- Privacy Policy Section -->
+    <section id="privacy" class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <h1 class="about-hero-title">Privacy Policy</h1>
+                <p class="about-hero-subtitle">Last updated: December 2025</p>
+            </div>
+        </div>
+    </section>
 
-  <script>
-    // Set current year in footer
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+    <!-- Privacy Policy Content -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <p class="about-section-text">
+                    Grannie AI is built with privacy at its core. This policy explains what information we collect, how we use it, and the choices you have. This is a draft policy for our early-stage product and may be updated as features evolve.
+                </p>
+
+                <h2 class="about-section-title">1. Information We Collect</h2>
+                <p class="about-section-text">
+                    We collect only the information needed to provide our wellness and conversation features.
+                </p>
+                <p class="about-section-text">
+                    <strong>From seniors (through conversation or app use):</strong>
+                </p>
+                <ul class="about-list">
+                    <li>Voice or text inputs (if enabled)</li>
+                    <li>Mood or wellbeing signals derived from conversations</li>
+                    <li>Basic interaction data (e.g., frequency and duration of chats)</li>
+                </ul>
+                <p class="about-section-text">
+                    <strong>From family members/caregivers:</strong>
+                </p>
+                <ul class="about-list">
+                    <li>Account details (name, email)</li>
+                    <li>Relationship to the senior</li>
+                    <li>Notification or alert preferences</li>
+                </ul>
+                <p class="about-section-text">
+                    We do not collect medical records or diagnostic data.
+                </p>
+
+                <h2 class="about-section-title">2. How We Use Information</h2>
+                <p class="about-section-text">
+                    We use collected information to:
+                </p>
+                <ul class="about-list">
+                    <li>Provide daily wellness summaries</li>
+                    <li>Suggest conversation topics</li>
+                    <li>Improve the quality of the AI companion</li>
+                    <li>Send alerts to approved caregivers</li>
+                    <li>Maintain and improve the service</li>
+                </ul>
+                <p class="about-section-text">
+                    We never use senior conversations for advertising or resale.
+                </p>
+
+                <h2 class="about-section-title">3. Voice & Likeness</h2>
+                <p class="about-section-text">
+                    Use of voice, photos, or likeness-based features is strictly opt-in.
+                </p>
+                <p class="about-section-text">
+                    Families fully control when these features are enabled, paused, or deleted.
+                </p>
+
+                <h2 class="about-section-title">4. Sharing Information</h2>
+                <p class="about-section-text">
+                    We only share information with people you explicitly authorize, such as family members or caregivers added to your account.
+                </p>
+                <p class="about-section-text">
+                    We do not sell or share data with third-party advertisers.
+                </p>
+
+                <h2 class="about-section-title">5. Data Security</h2>
+                <p class="about-section-text">
+                    Grannie uses industry-standard safeguards, including:
+                </p>
+                <ul class="about-list">
+                    <li>Encrypted data transmission</li>
+                    <li>Role-based access controls</li>
+                    <li>Secure storage for conversation and profile data</li>
+                </ul>
+                <p class="about-section-text">
+                    No system is perfectly secure, but we actively work to protect all user information.
+                </p>
+
+                <h2 class="about-section-title">6. Your Choices & Controls</h2>
+                <p class="about-section-text">
+                    Users can at any time:
+                </p>
+                <ul class="about-list">
+                    <li>Pause data collection</li>
+                    <li>Delete conversation history</li>
+                    <li>Revoke access for caregivers</li>
+                    <li>Disable voice or likeness features</li>
+                    <li>Request account deletion</li>
+                </ul>
+                <p class="about-section-text">
+                    To make a request, contact us at <a href="mailto:grannieaiapp@gmail.com" style="color: var(--primary-color);">grannieaiapp@gmail.com</a>.
+                </p>
+
+                <h2 class="about-section-title">7. Children's Privacy</h2>
+                <p class="about-section-text">
+                    Grannie AI is not intended for users under 13.
+                </p>
+                <p class="about-section-text">
+                    We do not knowingly collect information from children.
+                </p>
+
+                <h2 class="about-section-title">8. Changes to This Policy</h2>
+                <p class="about-section-text">
+                    We may update this policy as we refine the product.
+                </p>
+                <p class="about-section-text">
+                    Any significant changes will be posted on this page with a new "Last Updated" date.
+                </p>
+
+                <h2 class="about-section-title">9. Contact Us</h2>
+                <p class="about-section-text">
+                    If you have questions about privacy or data handling, you can reach us at:
+                </p>
+                <p class="about-section-text">
+                    <a href="mailto:grannieaiapp@gmail.com" style="color: var(--primary-color);">grannieaiapp@gmail.com</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="Logo.png" alt="Grannie" class="logo-icon">
+                        <span class="logo-text">Grannie AI</span>
+                    </div>
+                    <p class="footer-tagline">
+                        An AI companion that sounds and feels like family.
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Product</h4>
+                        <a href="#how-it-works">How It Works</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Company</h4>
+                        <a href="#about">About</a>
+                        <a href="#">Blog</a>
+                        <a href="#signup">Contact</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Legal</h4>
+                        <a href="#privacy">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Grannie. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
